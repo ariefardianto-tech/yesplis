@@ -1,0 +1,218 @@
+/* =======================================
+   PREMIUM DYNAMIC MODERN THEME
+   Inspired by Top Tier Event Ticketing
+======================================= */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Light Mode - Premium Soft Palette */
+    --theme-bg: #F9FAFB;
+    --theme-card: #FFFFFF;
+    --theme-text: #1F2937;
+    --theme-text-muted: #6B7280;
+    --primary-color: #4F46E5;
+    --primary-hover: #4338CA;
+    --primary-neon: rgba(79, 70, 229, 0.4);
+    --border-color: rgba(0,0,0,0.05);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    --shadow-hard: 0 20px 40px -10px rgba(79, 70, 229, 0.2);
+}
+
+[data-bs-theme="dark"] {
+    /* Dark Mode - Premium Obsidian Palette */
+    --theme-bg: #0B0F19;
+    --theme-card: #151A2D;
+    --theme-text: #F3F4F6;
+    --theme-text-muted: #9CA3AF;
+    --primary-color: #6366F1;
+    --primary-hover: #818CF8;
+    --primary-neon: rgba(99, 102, 241, 0.3);
+    --border-color: rgba(255,255,255,0.05);
+    --glass-bg: rgba(21, 26, 45, 0.85);
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --shadow-hard: 0 20px 40px -10px rgba(99, 102, 241, 0.4);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.main-content {
+    min-height: calc(100vh - 180px);
+    padding-top: 1.5rem;
+}
+
+/* Glassmorphism Navigation */
+.glass-nav {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--primary-color), #A855F7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.5rem;
+}
+
+/* Base Card Enhancements */
+.card {
+    background: var(--theme-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hard);
+    border-color: var(--primary-neon);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--border-color);
+}
+.card-footer {
+    background: transparent;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Dynamic Buttons */
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    border: none;
+    box-shadow: 0 4px 15px var(--primary-neon);
+    color: #fff !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--primary-neon);
+}
+
+/* Form Elements & Inputs */
+.form-control, .form-select {
+    background-color: var(--theme-bg) !important;
+    color: var(--theme-text) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px;
+    padding: 0.7rem 1.2rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 4px var(--primary-neon) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.input-group .btn {
+    border-top-right-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+
+.input-group .form-control {
+    border-top-left-radius: 12px !important;
+    border-bottom-left-radius: 12px !important;
+}
+
+/* Modals */
+.modal-content {
+    background-color: var(--theme-card) !important;
+    color: var(--theme-text) !important;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--border-color);
+}
+
+/* Table Override */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--theme-text);
+    --bs-table-border-color: var(--border-color);
+    border-color: var(--border-color);
+}
+.table td, .table th {
+    border-color: var(--border-color) !important;
+    padding: 1rem;
+}
+.table-striped>tbody>tr:nth-of-type(odd)>* {
+    --bs-table-bg-type: rgba(0,0,0,0.02);
+}
+[data-bs-theme="dark"] .table-striped>tbody>tr:nth-of-type(odd)>* {
+    --bs-table-bg-type: rgba(255,255,255,0.02);
+}
+
+/* Text Overrides */
+.text-muted, .text-secondary {
+    color: var(--theme-text-muted) !important;
+}
+
+/* Floating Theme Toggle */
+.theme-toggle-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--theme-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-hard);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    z-index: 1040;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.15) rotate(15deg);
+    background: var(--primary-color);
+    color: #fff;
+}
